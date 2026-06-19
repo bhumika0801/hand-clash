@@ -1,0 +1,184 @@
+:root {
+    /* Robotic Theme Defaults */
+    --accent: #00f2fe;
+    --glass: rgba(255, 255, 255, 0.1);
+    --bg: #0f0c29;
+    --text: #ffffff;
+}
+
+[data-theme="cartoon"] {
+    --accent: #ff5757;
+    --bg: #ffde59;
+    --text: #333333;
+    --glass: rgba(255, 255, 255, 0.8);
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Arial', sans-serif;
+    /* FIX: Changed height to min-height to allow scrolling if content is long */
+    min-height: 100vh; 
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px 0; /* Adds breathing room at the top and bottom */
+    transition: 0.5s;
+}
+
+.glass {
+    background: var(--glass);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 30px;
+    padding: 20px;
+    width: 90%;
+    max-width: 420px; /* Slightly wider to accommodate the title */
+    text-align: center;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+}
+
+#game-title {
+    /* FIX: Reduced font-size slightly to fit the width of the card */
+    font-size: 2.2rem;       
+    font-weight: 900;        
+    letter-spacing: 4px;     
+    margin: 0;
+    color: var(--accent);    
+    text-shadow: 0 0 15px var(--accent); 
+    text-transform: uppercase;
+    line-height: 1.2;
+}
+
+/* Vertical Layout Logic */
+.vertical-arena {
+    display: flex;
+    flex-direction: column; /* This makes it vertical */
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.station {
+    background: rgba(0, 0, 0, 0.2);
+    padding: 15px;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.info {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.score-num { color: var(--accent); font-size: 1.5rem; }
+
+.choice-slot {
+    width: 80px;
+    height: 80px;
+    background: rgba(255,255,255,0.05);
+    border: 2px dashed var(--accent);
+    border-radius: 50%;
+    line-height: 80px;
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+/* Indicators and Controls */
+.cpu-indicators, .player-controls {
+    display: flex;
+    gap: 10px;
+}
+
+.dot {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 1px solid var(--accent);
+    font-size: 0.7rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0.3;
+}
+
+.dot.active {
+    opacity: 1;
+    background: var(--accent);
+    box-shadow: 0 0 10px var(--accent);
+}
+
+button {
+    background: var(--accent);
+    border: none;
+    padding: 8px 12px;
+    border-radius: 5px;
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.vs-zone {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.line { flex: 1; height: 1px; background: var(--text); opacity: 0.3; }
+
+
+/* Adding space to the Player Name */
+.spaced-text {
+    letter-spacing: 3px;      /* Adds space between individual letters */
+    text-transform: uppercase;
+    margin-bottom: 15px;      /* Adds space below the name */
+    display: inline-block;    /* Allows the margin to work properly */
+}
+
+/* Adjusting the info bar for better layout */
+.info {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;          /* Adds vertical breathing room */
+}
+
+/* Cleaning up the footer since the auto-play button is gone */
+.game-footer {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+}
+
+
+
+/* Branding & Title Styles */
+.game-header {
+    width: 100%;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+#game-title {
+    font-size: 2.8rem;       /* Makes it big */
+    font-weight: 900;        /* Makes it bold */
+    letter-spacing: 5px;     /* Adds the spaced look you like */
+    margin: 0;
+    color: var(--accent);    /* Uses your Blue Robotic color */
+    text-shadow: 0 0 15px var(--accent); /* Makes it glow */
+    text-transform: uppercase;
+}
+
+.settings-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+    padding: 0 10px;
+}
